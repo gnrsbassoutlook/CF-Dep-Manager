@@ -6,8 +6,20 @@ title CF-Dep-Manager 自动更新脚本
 :: 切换到当前批处理文件所在目录
 cd /d "%~dp0"
 
-:: 与启动脚本保持一致的 Python 目录配置
+:: 与启动脚本保持一致的 Python 目录配置（不存在时自动找常见位置）
 set "PYTHON_DIR=E:\ComfyUI\python"
+if not exist "%PYTHON_DIR%\python.exe" (
+    for %%P in (
+        "E:\ComfyUI\python"
+        "F:\ComfyUI\python"
+        "D:\ComfyUI\python"
+        "C:\ComfyUI\python"
+        "%~dp0..\python"
+        "%~dp0python"
+    ) do (
+        if exist "%%~P\python.exe" set "PYTHON_DIR=%%~P"
+    )
+)
 
 echo ==============================================
 echo    CF-Dep-Manager GitHub 自动更新脚本

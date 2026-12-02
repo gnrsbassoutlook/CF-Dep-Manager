@@ -5,6 +5,20 @@ setlocal
 set "PYTHON_DIR=E:\ComfyUI\python"
 set "SCRIPT_FILE=%~dp0CF-Dep-Manager.py"
 
+rem 换电脑/换盘符时不用手改：上面的路径不存在就往常见位置再找一遍
+if not exist "%PYTHON_DIR%\python.exe" (
+    for %%P in (
+        "E:\ComfyUI\python"
+        "F:\ComfyUI\python"
+        "D:\ComfyUI\python"
+        "C:\ComfyUI\python"
+        "%~dp0..\python"
+        "%~dp0python"
+    ) do (
+        if exist "%%~P\python.exe" set "PYTHON_DIR=%%~P"
+    )
+)
+
 if not exist "%PYTHON_DIR%\python.exe" (
     echo [ERROR] Python not found: %PYTHON_DIR%\python.exe
     echo Please edit this bat file and set correct PYTHON_DIR

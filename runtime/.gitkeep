@@ -1,0 +1,12 @@
+# 这个目录由 CF-Dep-Manager 在运行时自动写入，内容不入库（见 .gitignore）。
+# 保留本文件只为让 git 记住这个空目录。
+#
+# 目录用途：
+#   cf_static_cache.json       档一开关（浏览器缓存插件 JS/CSS）
+#   cf_object_info_cache.json  档二开关 + TTL + 作废计数
+#   cf_object_info_cache.bin   档二缓存正文（/object_info 原始响应，可达数十 MB）
+#   cf_object_info_cache.meta.json  上面那个缓存的元信息
+#   cf_disabled_packages.json  闲置插件停用清单
+#
+# ComfyUI 侧通过 E:\ComfyUI\ComfyUI\user\cf_runtime 目录衔接（Junction）读到这里的文件。
+# 衔接若失效，ComfyUI 会自动回退读写 user 目录，不影响启动。
